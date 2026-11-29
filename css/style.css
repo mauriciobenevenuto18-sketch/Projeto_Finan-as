@@ -13,31 +13,33 @@
   --expense: #ff5d6c;         /* despesas */
   --warning: #f5a524;
 
-  /* Tema escuro (padrão) */
+  /* Tema claro (padrão: o site sempre abre assim) */
+  --bg: #f5f6fb;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --border: #e3e5f0;
+  --text: #161a33;
+  --text-muted: #646a8a;
+  --shadow: 0 10px 30px rgba(22, 26, 51, 0.08);
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  color-scheme: light;
+}
+
+/* Tema escuro: ativado pelo botão sol/lua (js/tema.js) */
+:root[data-theme="dark"] {
   --bg: #0f1222;
   --bg-elevated: #171b31;
   --surface: #1d2240;
   --border: #2a3057;
   --text: #f2f3fa;
   --text-muted: #9aa0c3;
-
-  --radius: 16px;
-  --radius-sm: 10px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
 
-/* Tema claro automático (o botão para trocar vem na Fase 3) */
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f5f6fb;
-    --bg-elevated: #ffffff;
-    --surface: #ffffff;
-    --border: #e3e5f0;
-    --text: #161a33;
-    --text-muted: #646a8a;
-    --shadow: 0 10px 30px rgba(22, 26, 51, 0.08);
-  }
+  color-scheme: dark;
 }
 
 *,
@@ -59,6 +61,7 @@ body {
   line-height: 1.5;
   color: var(--text);
   background: var(--bg);
+  transition: background 0.3s, color 0.3s;
 }
 
 img,
@@ -315,4 +318,79 @@ code {
   text-align: center;
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+/* ---------- Botão de tema (sol / lua) ---------- */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--primary-soft);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  transition: color 0.3s;
+}
+
+.theme-toggle__sol {
+  color: #fff;
+}
+
+.theme-toggle__lua {
+  color: var(--text-muted);
+}
+
+/* Bolinha que desliza por cima do ícone ativo */
+.theme-toggle__bolinha {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, background 0.3s;
+}
+
+:root[data-theme="dark"] .theme-toggle__bolinha {
+  transform: translateX(32px);
+  background: var(--primary);
+}
+
+:root[data-theme="dark"] .theme-toggle__sol {
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .theme-toggle__lua {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle__bolinha,
+  body {
+    transition: none;
+  }
 }

@@ -31,9 +31,10 @@ Cada pessoa tem a própria conta, e os dados ficam protegidos: ninguém consegue
 - [x] Login com Google
 - [x] Recuperação de senha por e-mail
 - [x] Página protegida: só entra quem está logado
+- [x] Botão de tema claro/escuro (sol e lua) em todas as páginas
 - [ ] Registrar, editar e excluir receitas e despesas
 - [ ] Saldo e resumo do mês, com filtro por mês e categoria
-- [ ] Layout para celular, tema claro/escuro e instalação como app (PWA)
+- [ ] Instalação como app no celular (PWA)
 - [ ] Contas a vencer, parcelas e despesas recorrentes
 - [ ] Previsão do saldo nos próximos meses
 - [ ] Gráficos por categoria e evolução mensal
@@ -65,6 +66,7 @@ Cada pessoa tem a própria conta, e os dados ficam protegidos: ninguém consegue
 │   ├── firebase.js         # Inicialização do Firebase
 │   ├── erros.js            # Mensagens de erro em português
 │   ├── validacao.js        # Validação de e-mail e política de senha
+│   ├── tema.js             # Botão de tema claro/escuro
 │   ├── login.js            # Entrar, criar conta, Google, esqueci a senha
 │   └── app.js              # Proteção da área logada
 └── firestore.rules       # Regras de segurança do banco

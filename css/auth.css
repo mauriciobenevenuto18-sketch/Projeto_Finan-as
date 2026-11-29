@@ -11,6 +11,13 @@
     var(--bg);
 }
 
+.auth-topbar {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 16px 0;
+}
+
 .auth {
   flex: 1;
   display: flex;
@@ -19,7 +26,7 @@
   width: 100%;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 32px 16px 0;
+  padding: 20px 16px 0;
 }
 
 .auth__hero {

@@ -35,6 +35,12 @@
   border-bottom: 1px solid var(--border);
 }
 
+.topbar__esquerda {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .container {
   display: flex;
   flex-direction: column;
