@@ -19,6 +19,7 @@ import {
   serverTimestamp,
 } from "./firebase.js";
 import { mensagemDeErro } from "./erros.js";
+import { emailValido, verificarSenha, senhaForte } from "./validacao.js";
 
 const PAGINA_APP = "app.html";
 
@@ -59,8 +60,6 @@ function carregando(botao, ativo, textoCarregando = "Aguarde...") {
   botao.disabled = ativo;
 }
 
-const emailValido = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-
 // ---------- Abas ----------
 document.querySelectorAll(".tabs__btn").forEach((aba) => {
   aba.addEventListener("click", () => {
@@ -88,6 +87,37 @@ document.querySelectorAll("[data-toggle-senha]").forEach((botao) => {
   });
 });
 
+// ---------- Requisitos da senha (atualiza enquanto digita) ----------
+const inputSenhaCadastro = document.getElementById("cad-senha");
+const inputConfirma = document.getElementById("cad-confirma");
+const listaRequisitos = document.getElementById("requisitos-senha");
+const statusConfirma = document.getElementById("confirma-status");
+
+listaRequisitos.innerHTML = verificarSenha("")
+  .map((r) => `<li data-requisito="${r.id}">${r.texto}</li>`)
+  .join("");
+
+function atualizarRequisitos() {
+  verificarSenha(inputSenhaCadastro.value).forEach((r) => {
+    listaRequisitos.querySelector(`[data-requisito="${r.id}"]`).classList.toggle("is-ok", r.ok);
+  });
+  atualizarConfirmacao();
+}
+
+function atualizarConfirmacao() {
+  if (!inputConfirma.value) {
+    statusConfirma.textContent = "";
+    statusConfirma.className = "field__hint";
+    return;
+  }
+  const iguais = inputConfirma.value === inputSenhaCadastro.value;
+  statusConfirma.textContent = iguais ? "As senhas são iguais." : "As senhas não são iguais.";
+  statusConfirma.className = `field__hint ${iguais ? "is-ok" : "is-erro"}`;
+}
+
+inputSenhaCadastro.addEventListener("input", atualizarRequisitos);
+inputConfirma.addEventListener("input", atualizarConfirmacao);
+
 // ---------- Firebase não configurado ----------
 if (!firebaseConfigurado) {
   document.getElementById("aviso-config").hidden = false;
@@ -110,13 +140,13 @@ function iniciar() {
     const email = document.getElementById("entrar-email");
     const senha = document.getElementById("entrar-senha");
 
-    if (!emailValido(email.value.trim())) return marcarInvalido(email, "Digite um e-mail válido.");
+    if (!emailValido(email.value.trim().toLowerCase())) return marcarInvalido(email, "Digite um e-mail válido.");
     if (!senha.value) return marcarInvalido(senha, "Digite a sua senha.");
 
     const botao = formEntrar.querySelector("button[type=submit]");
     carregando(botao, true, "Entrando...");
     try {
-      await signInWithEmailAndPassword(auth, email.value.trim(), senha.value);
+      await signInWithEmailAndPassword(auth, email.value.trim().toLowerCase(), senha.value);
       // o onAuthStateChanged faz o redirecionamento
     } catch (erro) {
       mostrarMensagem(mensagemDeErro(erro));
@@ -135,15 +165,17 @@ function iniciar() {
     const confirma = document.getElementById("cad-confirma");
 
     if (nome.value.trim().length < 2) return marcarInvalido(nome, "Digite o seu nome.");
-    if (!emailValido(email.value.trim())) return marcarInvalido(email, "Digite um e-mail válido.");
-    if (senha.value.length < 6) return marcarInvalido(senha, "A senha precisa ter pelo menos 6 caracteres.");
+    if (!emailValido(email.value.trim().toLowerCase())) return marcarInvalido(email, "Digite um e-mail válido.");
+    if (!senhaForte(senha.value)) {
+      return marcarInvalido(senha, "A senha ainda não cumpre todos os requisitos da lista.");
+    }
     if (senha.value !== confirma.value) return marcarInvalido(confirma, "As senhas não são iguais.");
 
     const botao = formCadastrar.querySelector("button[type=submit]");
     carregando(botao, true, "Criando conta...");
     processando = true;
     try {
-      const { user } = await createUserWithEmailAndPassword(auth, email.value.trim(), senha.value);
+      const { user } = await createUserWithEmailAndPassword(auth, email.value.trim().toLowerCase(), senha.value);
       await updateProfile(user, { displayName: nome.value.trim() });
       await setDoc(doc(db, "usuarios", user.uid), {
         nome: nome.value.trim(),
@@ -182,13 +214,13 @@ function iniciar() {
     limparMensagem();
     const email = document.getElementById("entrar-email");
 
-    if (!emailValido(email.value.trim())) {
+    if (!emailValido(email.value.trim().toLowerCase())) {
       return marcarInvalido(email, "Digite o seu e-mail acima e clique de novo em \"Esqueci minha senha\".");
     }
 
     carregando(btnEsqueci, true, "Enviando...");
     try {
-      await sendPasswordResetEmail(auth, email.value.trim());
+      await sendPasswordResetEmail(auth, email.value.trim().toLowerCase());
       mostrarMensagem(
         "Se existir uma conta com esse e-mail, enviamos um link para criar uma nova senha. Confira também o spam.",
         "success"

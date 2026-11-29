@@ -67,13 +67,15 @@
         <div class="field">
           <label for="cad-senha">Senha</label>
           <div class="field__password">
-            <input id="cad-senha" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres" required minlength="6">
+            <input id="cad-senha" type="password" autocomplete="new-password" placeholder="Crie uma senha forte" required aria-describedby="requisitos-senha">
             <button type="button" class="field__toggle" data-toggle-senha="cad-senha" aria-label="Mostrar senha">Mostrar</button>
           </div>
+          <ul id="requisitos-senha" class="requisitos" aria-live="polite"></ul>
         </div>
         <div class="field">
           <label for="cad-confirma">Confirmar senha</label>
           <input id="cad-confirma" type="password" autocomplete="new-password" placeholder="Repita a senha" required>
+          <p id="confirma-status" class="field__hint" aria-live="polite"></p>
         </div>
         <button type="submit" class="btn btn--primary btn--block">Criar conta</button>
       </form>

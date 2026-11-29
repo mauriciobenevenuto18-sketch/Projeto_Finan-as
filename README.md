@@ -27,6 +27,7 @@ Cada pessoa tem a própria conta, e os dados ficam protegidos: ninguém consegue
 ## ✨ Funcionalidades
 
 - [x] Cadastro e login com e-mail e senha
+- [x] Validação de e-mail e senha forte (8+ caracteres, maiúscula, minúscula, número e caractere especial)
 - [x] Login com Google
 - [x] Recuperação de senha por e-mail
 - [x] Página protegida: só entra quem está logado
@@ -63,6 +64,7 @@ Cada pessoa tem a própria conta, e os dados ficam protegidos: ninguém consegue
 │   ├── firebase-config.js  # Chaves do projeto Firebase
 │   ├── firebase.js         # Inicialização do Firebase
 │   ├── erros.js            # Mensagens de erro em português
+│   ├── validacao.js        # Validação de e-mail e política de senha
 │   ├── login.js            # Entrar, criar conta, Google, esqueci a senha
 │   └── app.js              # Proteção da área logada
 └── firestore.rules       # Regras de segurança do banco
