@@ -1,0 +1,121 @@
+/* =========================================================
+   Day&Money — área logada (início)
+   ========================================================= */
+
+/* ---------- Carregando ---------- */
+.loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+
+.loading__logo {
+  width: 56px;
+  height: 56px;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.9); opacity: 0.6; }
+}
+
+/* ---------- Barra superior ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* ---------- Saudação ---------- */
+.greeting__hello {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.greeting__date {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.greeting__date::first-letter {
+  text-transform: uppercase;
+}
+
+/* ---------- Saldo ---------- */
+.balance {
+  background: linear-gradient(135deg, var(--primary), #8b7cf6);
+  border: 0;
+  color: #fff;
+}
+
+.balance__label {
+  margin: 0;
+  opacity: 0.85;
+  font-size: 0.9rem;
+}
+
+.balance__value {
+  margin: 4px 0 16px;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.balance__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.balance__row > div {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.balance__row .text-income,
+.balance__row .text-expense {
+  color: #fff;
+}
+
+.balance__small {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+/* ---------- Estado vazio ---------- */
+.empty {
+  text-align: center;
+}
+
+.empty h2 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.empty p {
+  margin: 0;
+  color: var(--text-muted);
+}

@@ -1,0 +1,318 @@
+/* =========================================================
+   Day&Money — estilos base (variáveis, tema, componentes)
+   Mobile-first: o padrão é celular; telas maiores usam media queries.
+   ========================================================= */
+
+:root {
+  /* Marca */
+  --primary: #6c5ce7;
+  --primary-hover: #5a4bd4;
+  --primary-soft: rgba(108, 92, 231, 0.14);
+  --accent: #ffb547;          /* o "Day" (sol) */
+  --income: #1fbf8f;          /* receitas */
+  --expense: #ff5d6c;         /* despesas */
+  --warning: #f5a524;
+
+  /* Tema escuro (padrão) */
+  --bg: #0f1222;
+  --bg-elevated: #171b31;
+  --surface: #1d2240;
+  --border: #2a3057;
+  --text: #f2f3fa;
+  --text-muted: #9aa0c3;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Tema claro automático (o botão para trocar vem na Fase 3) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f5f6fb;
+    --bg-elevated: #ffffff;
+    --surface: #ffffff;
+    --border: #e3e5f0;
+    --text: #161a33;
+    --text-muted: #646a8a;
+    --shadow: 0 10px 30px rgba(22, 26, 51, 0.08);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+code {
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--primary-soft);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Marca ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand__logo {
+  width: 40px;
+  height: 40px;
+}
+
+.brand__name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand__amp {
+  color: var(--accent);
+}
+
+.brand--small .brand__logo {
+  width: 32px;
+  height: 32px;
+}
+
+.brand--small .brand__name {
+  font-size: 1.1rem;
+}
+
+.text-accent {
+  color: var(--primary);
+}
+
+.text-income {
+  color: var(--income);
+  font-weight: 700;
+}
+
+.text-expense {
+  color: var(--expense);
+  font-weight: 700;
+}
+
+/* ---------- Cartão ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;           /* área de toque confortável no celular */
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s, opacity 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn--outline {
+  background: transparent;
+  border-color: var(--border);
+}
+
+.btn--outline:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn--ghost:hover {
+  color: var(--text);
+  background: var(--primary-soft);
+}
+
+.btn--small {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Formulários ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  font-size: 16px;            /* 16px evita o zoom automático no iPhone */
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.field input.is-invalid {
+  border-color: var(--expense);
+}
+
+.field__password {
+  position: relative;
+}
+
+.field__password input {
+  padding-right: 84px;
+}
+
+.field__toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.field__toggle:hover {
+  color: var(--text);
+}
+
+/* ---------- Avisos ---------- */
+.alert {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+
+.alert--error {
+  color: var(--expense);
+  background: rgba(255, 93, 108, 0.1);
+  border-color: rgba(255, 93, 108, 0.3);
+}
+
+.alert--success {
+  color: var(--income);
+  background: rgba(31, 191, 143, 0.1);
+  border-color: rgba(31, 191, 143, 0.3);
+}
+
+.alert--warning {
+  color: var(--warning);
+  background: rgba(245, 165, 36, 0.1);
+  border-color: rgba(245, 165, 36, 0.3);
+}
+
+/* ---------- Rodapé ---------- */
+.footer {
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}

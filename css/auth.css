@@ -1,0 +1,131 @@
+/* =========================================================
+   Day&Money — tela de login e cadastro
+   ========================================================= */
+
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(108, 92, 231, 0.25), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(255, 181, 71, 0.12), transparent 40%),
+    var(--bg);
+}
+
+.auth {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 32px 16px 0;
+}
+
+.auth__hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth__title {
+  margin: 8px 0 0;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.auth__subtitle {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.auth__card {
+  width: 100%;
+}
+
+.auth__privacy {
+  margin: 16px 0 0;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+#btn-esqueci {
+  align-self: flex-end;
+  margin-top: -6px;
+}
+
+/* ---------- Abas Entrar / Criar conta ---------- */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.tabs__btn {
+  min-height: 42px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--text-muted);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tabs__btn.is-active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ---------- Divisor "ou" ---------- */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ---------- Telas maiores ---------- */
+@media (min-width: 900px) {
+  .auth {
+    flex-direction: row;
+    align-items: center;
+    gap: 64px;
+    padding-top: 40px;
+  }
+
+  .auth__hero {
+    flex: 1;
+  }
+
+  .auth__title {
+    font-size: 3rem;
+  }
+
+  .auth__subtitle {
+    font-size: 1.1rem;
+    max-width: 440px;
+  }
+
+  .auth__card {
+    flex: 0 0 420px;
+    padding: 28px;
+  }
+}
